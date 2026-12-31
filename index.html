@@ -1,22 +1,42 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ALPHA</title><script src="https://telegram.org/js/telegram-web-app.js"></script><style>
-*{box-sizing:border-box}body{margin:0;height:100vh;background:#0a0505;color:#eee;font-family:system-ui;overflow:hidden}
-#bg{position:fixed;inset:0;background:radial-gradient(600px 400px at 50% 40%,#2a0d0d,#0a0505 70%)}
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ALPHA</title><script src="https://telegram.org/js/telegram-web-app.js"></script><style>
+*{box-sizing:border-box}body{margin:0;height:100vh;background:#000;color:#fff;font-family:system-ui;overflow:hidden}
 canvas{position:fixed;inset:0}
-header{position:fixed;top:28px;left:0;right:0;text-align:center}h1{margin:0;letter-spacing:.5em;font-weight:300;font-size:26px;color:#ff6b6b}
-#status{position:fixed;bottom:110px;left:0;right:0;text-align:center;color:#c99;font-size:12px;letter-spacing:.25em}
-form{position:fixed;left:18px;right:18px;bottom:22px;display:flex;gap:10px;background:#ffffff10;border:1px solid #ffffff22;backdrop-filter:blur(18px);border-radius:24px;padding:10px}
+header{position:fixed;top:34px;left:0;right:0;text-align:center;animation:fade 1.4s cubic-bezier(.22,1,.36,1) both}
+h1{margin:0;font-weight:200;letter-spacing:.55em;font-size:24px;text-indent:.55em}
+.sub{margin-top:8px;font-size:10px;letter-spacing:.35em;color:#9db8cc}
+#tap{position:fixed;bottom:128px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.4em;color:#cfe6ff;animation:pulse 2.6s ease-in-out infinite}
+form{position:fixed;left:18px;right:18px;bottom:24px;display:flex;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(20px);border-radius:26px;padding:10px;animation:up 1.1s cubic-bezier(.22,1,.36,1) both}
 input{flex:1;background:none;border:0;outline:0;color:#fff;font-size:16px;padding:8px}
-button{background:#c62828;color:#fff;border:0;border-radius:16px;padding:12px 20px}
-</style></head><body><div id="bg"></div><canvas id="c"></canvas><header><h1>ALPHA</h1></header><div id="status">ONLINE</div>
+button{background:#eaf6ff;color:#06121f;border:0;border-radius:18px;padding:12px 20px;font-weight:600;transition:transform .35s cubic-bezier(.22,1,.36,1)}button:active{transform:scale(.94)}
+@keyframes fade{from{opacity:0;transform:translateY(-12px)}to{opacity:1}}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1}}
+@keyframes pulse{50%{opacity:.4}}
+</style></head><body><canvas id="c"></canvas>
+<header><h1>ALPHA</h1><div class="sub">ARTIFICIAL INTELLIGENCE</div></header>
+<div id="tap">TAP TO SPEAK</div>
 <form id="f"><input id="i" placeholder="Talk to ALPHA"><button>Send</button></form>
 <script>
-const cv=c,x=cv.getContext('2d');let W,H,t=0;
+const cv=c,x=cv.getContext('2d');let W,H,t=0,mx=.5,my=.5,tx=.5,ty=.5;
 function rs(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio}rs();onresize=rs;
-const P=Array.from({length:1400},()=>{let a=Math.random()*6.28,b=Math.acos(2*Math.random()-1);return{a,b,s:Math.random()}});
-function d(){t+=.006;x.clearRect(0,0,W,H);let cx=W/2,cy=H*.42,R=Math.min(W,H)*.26*(1+.015*Math.sin(t*2));
-let g=x.createRadialGradient(cx-R*.3,cy-R*.3,R*.1,cx,cy,R*1.4);g.addColorStop(0,'rgba(255,180,160,.9)');g.addColorStop(.4,'rgba(220,40,40,.55)');g.addColorStop(1,'transparent');x.fillStyle=g;x.beginPath();x.arc(cx,cy,R*1.35,0,6.28);x.fill();
-P.forEach(p=>{let a=p.a+t,b=p.b;let px=Math.sin(b)*Math.cos(a),py=Math.cos(b),pz=Math.sin(b)*Math.sin(a);if(pz<-.2)return;let s=1/(1.5-pz*.4);x.beginPath();x.arc(cx+px*R*s,cy+py*R*s,1.3*devicePixelRatio*s,0,6.28);x.fillStyle=`rgba(255,${120+p.s*100},110,${.5+pz*.4})`;x.fill()});
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth;ty=e.clientY/innerHeight});
+function d(){t+=.007;mx+=(tx-mx)*.04;my+=(ty-my)*.04;x.clearRect(0,0,W,H);
+let cx=W/2+(mx-.5)*36*devicePixelRatio,cy=H*.42+(my-.5)*36*devicePixelRatio,R=Math.min(W,H)*.27*(1+.018*Math.sin(t*1.6));
+// outer glow
+let g=x.createRadialGradient(cx,cy,R*.2,cx,cy,R*2);g.addColorStop(0,'rgba(170,220,255,.35)');g.addColorStop(.5,'rgba(90,160,255,.12)');g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(0,0,W,H);
+// pearl body: iridescent layers, slowly shifting hue
+for(let k=5;k>=0;k--){let rr=R*(1-k*.07),ox=Math.sin(t*.7+k)*R*.05,oy=Math.cos(t*.6+k*1.3)*R*.05;
+let gg=x.createRadialGradient(cx-rr*.35+ox,cy-rr*.4+oy,rr*.05,cx+ox,cy+oy,rr);
+let hues=[[255,255,255],[205,235,255],[170,205,255],[200,180,255],[255,205,235],[180,240,230]];
+let h=hues[k%hues.length];
+gg.addColorStop(0,`rgba(${h[0]},${h[1]},${h[2]},${.95-k*.12})`);
+gg.addColorStop(.55,`rgba(${h[0]-40},${h[1]-30},255,${.55-k*.07})`);
+gg.addColorStop(1,'rgba(40,90,180,0)');
+x.fillStyle=gg;x.beginPath();x.arc(cx+ox,cy+oy,rr,0,6.283);x.fill()}
+// specular highlight
+let s=x.createRadialGradient(cx-R*.38,cy-R*.45,0,cx-R*.38,cy-R*.45,R*.55);s.addColorStop(0,'rgba(255,255,255,.95)');s.addColorStop(1,'transparent');x.fillStyle=s;x.beginPath();x.arc(cx-R*.38,cy-R*.45,R*.55,0,6.283);x.fill();
+// rim
+x.beginPath();x.arc(cx,cy,R,0,6.283);x.strokeStyle='rgba(210,240,255,.5)';x.lineWidth=devicePixelRatio;x.stroke();
 requestAnimationFrame(d)}d();
-f.onsubmit=e=>{e.preventDefault();if(i.value&&Telegram?.WebApp?.sendData){Telegram.WebApp.sendData(i.value);Telegram.WebApp.close()}};
+f.onsubmit=e=>{e.preventDefault();if(i.value.trim()&&Telegram?.WebApp?.sendData){Telegram.WebApp.sendData(i.value.trim());Telegram.WebApp.close()}};
 Telegram?.WebApp?.ready();Telegram?.WebApp?.expand();
 </script></body></html>
