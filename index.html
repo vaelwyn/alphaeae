@@ -9,7 +9,7 @@ button.send{background:#eaf6ff;color:#06121f;border:0;border-radius:18px;padding
 @keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1}}
 @keyframes pulse{50%{opacity:.4}}
 </style></head><body><canvas id="c"></canvas>
-<div id="tap">TAP TO SPEAK</div><button id="mic">🎙</button>
+<div id="tap">TAP TO SPEAK</div><button id="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
 <form id="f"><input id="i" placeholder="Talk to ALPHA"><button class="send">Send</button></form>
 <script>
 const cv=c,x=cv.getContext('2d');let W,H,t=0,mx=.5,my=.5,tx=.5,ty=.5;
