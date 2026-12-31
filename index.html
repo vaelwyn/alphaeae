@@ -23,7 +23,6 @@ let g=x.createRadialGradient(cx,cy,R*.1,cx,cy,R*2.1);g.addColorStop(0,'rgba(180,
 const cols=['rgba(120,190,255,.85)','rgba(200,170,255,.7)','rgba(255,190,230,.6)','rgba(170,240,225,.65)','rgba(240,250,255,.9)'];
 cols.forEach((col,k)=>{x.fillStyle=col;blob(cx+Math.sin(t*.6+k*1.7)*R*.08,cy+Math.cos(t*.5+k)*R*.08,R*(1-k*.09),k*2.1,.55)});
 let s=x.createRadialGradient(cx-R*.4,cy-R*.48,0,cx-R*.4,cy-R*.48,R*.6);s.addColorStop(0,'rgba(255,255,255,.98)');s.addColorStop(1,'transparent');x.fillStyle=s;x.beginPath();x.arc(cx-R*.4,cy-R*.48,R*.6,0,6.283);x.fill();
-x.beginPath();x.arc(cx,cy,R*1.02,0,6.283);x.strokeStyle='rgba(220,245,255,.45)';x.lineWidth=devicePixelRatio;x.stroke();
 requestAnimationFrame(d)}d();
 mic.onclick=()=>{tap.textContent='LISTENING...';setTimeout(()=>tap.textContent='TAP TO SPEAK',2500)};
 f.onsubmit=e=>{e.preventDefault();if(i.value.trim()&&Telegram?.WebApp?.sendData){Telegram.WebApp.sendData(i.value.trim());Telegram.WebApp.close()}};
