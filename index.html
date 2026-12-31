@@ -1,45 +1,42 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ALPHA</title><script src="https://telegram.org/js/telegram-web-app.js"></script><style>
-*{box-sizing:border-box}body{margin:0;background:#020408;color:#e8f6ff;font-family:system-ui;overflow-x:hidden}
-.bg{position:fixed;inset:0;background:radial-gradient(circle at 50% 32%,#0b2a44 0,#020408 55%)}
-.wrap{position:relative;max-width:520px;margin:auto;padding:22px 18px 40px;text-align:center}
-h1{letter-spacing:.45em;margin:6px 0 0;font-size:34px} .sub{color:#7dd7ff;letter-spacing:.25em;font-size:11px}
-.orbwrap{position:relative;width:300px;height:300px;margin:18px auto}
-canvas{width:300px;height:300px}
-.ring{position:absolute;inset:18px;border:1px solid #38bdf866;border-radius:50%;border-top-color:#7dd7ff;animation:spin 9s linear infinite}
-.ring2{inset:42px;animation-duration:14s;animation-direction:reverse;border-bottom-color:#fff}
-@keyframes spin{to{transform:rotate(360deg)}}
-.status{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.pill{border:1px solid #38bdf855;border-radius:999px;padding:7px 12px;background:#061525cc;font-size:13px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
-button{border:1px solid #38bdf866;background:linear-gradient(145deg,#071a2e,#030a14);color:#e8f6ff;border-radius:18px;padding:18px 10px;font-size:16px;cursor:pointer}
-button:active{transform:scale(.97)} .wide{grid-column:1/-1;background:linear-gradient(90deg,#075985,#0ea5e9)}
-#clock{font-size:28px;margin-top:14px;color:#bae6fd}
-input,textarea{width:100%;margin-top:14px;padding:14px;border-radius:14px;border:1px solid #38bdf866;background:#04101e;color:#fff;font-size:16px}
-</style></head><body><div class="bg"></div><div class="wrap">
-<div class="sub">ARTIFICIAL INTELLIGENCE SYSTEM</div><h1>ALPHA</h1>
-<div class="orbwrap"><div class="ring"></div><div class="ring ring2"></div><canvas id="c" width="600" height="600"></canvas></div>
-<div class="status"><span class="pill">● الأنظمة جاهزة</span><span class="pill" id="date"></span></div>
-<div id="clock"></div>
-<input id="q" placeholder="اكتب أمرك لـ ALPHA...">
-<div class="grid">
-<button class="wide" onclick="send()">إرسال الأمر</button>
-<button onclick="cmd('اكتب لي خطة يومي')">📋 خطة اليوم</button>
-<button onclick="cmd('اعطني فكرة إبداعية جديدة')">💡 فكرة جديدة</button>
-<button onclick="cmd('لخص لي أهم أخبار التكنولوجيا')">📰 ملخص</button>
-<button onclick="cmd('اكتب لي نصاً فلسفياً قصيراً')">✍️ كتابة</button>
-<button onclick="cmd('/weather')">🌦 الطقس</button>
-<button onclick="cmd('/status')">⚙️ حالة الأنظمة</button>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ALPHA</title><script src="https://telegram.org/js/telegram-web-app.js"></script><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;background:#000;color:#eaf7ff;font-family:system-ui;overflow:hidden}
+#bg{position:fixed;inset:0}
+.vignette{position:fixed;inset:0;background:radial-gradient(circle at 50% 42%,transparent 0 34%,#000c 78%);pointer-events:none}
+.top{position:fixed;top:0;left:0;right:0;padding:22px;text-align:center;animation:fade 1.2s ease both}
+.logo{font-size:30px;letter-spacing:.55em;margin-right:-.55em;font-weight:200}.sub{font-size:10px;letter-spacing:.35em;color:#67e8f9;margin-top:6px}
+#status{position:fixed;top:23%;left:0;right:0;text-align:center;color:#a5f3fc;font-size:14px;letter-spacing:.15em;animation:pulse 2.4s infinite}
+@keyframes pulse{50%{opacity:.45}}@keyframes fade{from{opacity:0;transform:translateY(-14px)}}
+.panel{position:fixed;left:16px;right:16px;bottom:18px;background:#ffffff10;border:1px solid #ffffff22;border-radius:28px;padding:14px;backdrop-filter:blur(22px);box-shadow:0 25px 70px #000c;animation:up 1s cubic-bezier(.2,.9,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(40px)}}
+.row{display:flex;gap:10px}input{flex:1;background:#0008;border:1px solid #67e8f944;color:#fff;border-radius:18px;padding:15px;font-size:16px;outline:none}
+.send{background:linear-gradient(135deg,#22d3ee,#2563eb);border:0;color:#fff;border-radius:18px;padding:0 20px;font-size:20px}
+.chips{display:flex;gap:8px;overflow:auto;padding:12px 2px 2px;scrollbar-width:none}.chips button{white-space:nowrap;background:#ffffff12;color:#e0f2fe;border:1px solid #ffffff1f;border-radius:999px;padding:10px 14px}
+.chips button:active,.send:active{transform:scale(.95)}
+#clock{position:fixed;bottom:31%;left:0;right:0;text-align:center;font-size:13px;color:#94a3b8;letter-spacing:.3em}
+</style></head><body><canvas id="bg"></canvas><div class="vignette"></div>
+<div class="top"><div class="logo">ALPHA</div><div class="sub">ARTIFICIAL INTELLIGENCE</div></div>
+<div id="status">● ONLINE</div><div id="clock"></div>
+<div class="panel"><div class="row"><input id="q" placeholder="اكتب أمرك..."><button class="send" onclick="send()">➤</button></div>
+<div class="chips">
+<button onclick="cmd('اكتب لي خطة يومي')">خطة اليوم</button><button onclick="cmd('/weather')">الطقس</button><button onclick="cmd('اعطني فكرة إبداعية')">فكرة</button><button onclick="cmd('اكتب نصاً فلسفياً قصيراً')">كتابة</button><button onclick="cmd('/status')">الحالة</button>
 </div></div>
 <script>
-const tg=window.Telegram?.WebApp; tg?.ready(); tg?.expand();
-function send(){let v=q.value.trim(); if(v)cmd(v)}
-function cmd(v){ if(tg?.sendData){tg.sendData(v); tg.close()} else alert(v)}
-function tick(){let d=new Date();clock.textContent=d.toLocaleTimeString('ar-IQ');date.textContent=d.toLocaleDateString('ar-IQ')} tick();setInterval(tick,1000);
-let ctx=c.getContext('2d'),t=0;
-function draw(){t+=.016;ctx.clearRect(0,0,600,600);let cx=300,cy=300;
-for(let i=0;i<90;i++){let a=i/90*Math.PI*2+t*(i%2?.25:-.18),r=118+Math.sin(t*2+i)*18,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.82;ctx.beginPath();ctx.arc(x,y,2.2,0,7);ctx.fillStyle='#7dd7ff';ctx.fill()}
-let g=ctx.createRadialGradient(cx-30,cy-40,10,cx,cy,105);g.addColorStop(0,'#fff');g.addColorStop(.25,'#bae6fd');g.addColorStop(.6,'#0284c7');g.addColorStop(1,'#082f49');
-ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.sin(t*.7)*.12);ctx.beginPath();
-for(let i=0;i<8;i++){let a=i/8*Math.PI*2,r=i%2?58:96+Math.sin(t*3)*5,x=Math.cos(a)*r,y=Math.sin(a)*r;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
-ctx.closePath();ctx.fillStyle=g;ctx.shadowColor='#38bdf8';ctx.shadowBlur=55;ctx.fill();ctx.restore();
+const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();
+function cmd(v){if(tg?.sendData){tg.sendData(v);tg.close()}else alert(v)}
+function send(){if(q.value.trim())cmd(q.value.trim())}
+q.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+setInterval(()=>clock.textContent=new Date().toLocaleTimeString('en-GB'),500);
+const c=bg,x=c.getContext('2d');let W,H,pts=[],mx=.5,my=.42,t=0;
+function resize(){W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio}resize();addEventListener('resize',resize);
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight});
+for(let i=0;i<650;i++){let a=Math.random()*Math.PI*2,b=Math.acos(2*Math.random()-1);pts.push({a,b,s:Math.random()})}
+function draw(){t+=.008;x.clearRect(0,0,W,H);let cx=W/2,cy=H*.42,R=Math.min(W,H)*.27*(1+Math.sin(t*2)*.025);
+let g=x.createRadialGradient(cx,cy,0,cx,cy,R*1.8);g.addColorStop(0,'rgba(34,211,238,.28)');g.addColorStop(.45,'rgba(37,99,235,.10)');g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(0,0,W,H);
+for(let ring=0;ring<3;ring++){x.beginPath();x.ellipse(cx,cy,R*(1.18+ring*.13),R*(.42+ring*.1),t*(ring%2?-.35:.45),0,Math.PI*2);x.strokeStyle=`rgba(103,232,249,${.34-ring*.08})`;x.lineWidth=devicePixelRatio;x.stroke()}
+pts.forEach(p=>{let a=p.a+t*.55,b=p.b+Math.sin(t+p.s*6)*.08;let px=Math.sin(b)*Math.cos(a),py=Math.cos(b),pz=Math.sin(b)*Math.sin(a);
+let dx=mx-.5,dy=my-.42,dist=Math.hypot(px-dx*1.4,py-dy*1.4),push=Math.max(0,.45-dist)*.35;
+let sx=cx+(px+px*push)*R,sy=cy+(py+py*push)*R,scale=(pz+1.6)/2.6;
+x.beginPath();x.arc(sx,sy,(.7+p.s*1.7)*scale*devicePixelRatio,0,7);x.fillStyle=`rgba(${140+p.s*80},${220},255,${.25+scale*.65})`;x.fill()});
+let core=x.createRadialGradient(cx-R*.25,cy-R*.3,0,cx,cy,R*.55);core.addColorStop(0,'rgba(255,255,255,.95)');core.addColorStop(.25,'rgba(165,243,252,.75)');core.addColorStop(1,'rgba(2,132,199,0)');x.fillStyle=core;x.beginPath();x.arc(cx,cy,R*.55,0,7);x.fill();
 requestAnimationFrame(draw)}draw();
 </script></body></html>
